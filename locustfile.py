@@ -6,8 +6,9 @@ def random_id(length=6):
     return ''.join(random.choice(string.ascii_letters) for _ in range(length))
 
 class ApiLoadTest(HttpUser):
-    wait_time = between(1, 3)  # think time between requests
-    
+    host = "http://localhost:3000"   # ✅ added host
+    wait_time = between(1, 3)        # think time between requests
+
     @task
     def full_crud_cycle(self):
         collection = "users"
